@@ -1,4 +1,4 @@
-export const fetchFromTMDB = async (url: string): Promise<any> => {
+export const fetchFromTMDB = async (url: string) => {
   try {
     const response = await fetch(url);
     if (!response.ok) {

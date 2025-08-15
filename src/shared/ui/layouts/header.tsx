@@ -5,8 +5,6 @@ import Image from 'next/image';
 import { Search, Bell, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 
-type PageView = 'home' | 'search' | 'watchlist';
-
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   useEffect(() => {
