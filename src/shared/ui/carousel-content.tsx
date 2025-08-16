@@ -28,10 +28,10 @@ export const ContentCarousel = ({
             <li key={item.id} className="flex-shrink-0 snap-start">
               <button
                 onClick={() => onCardClick(item)}
-                className="block group"
+                className="block group hover:cursor-pointer"
                 aria-label={`View details for ${item.title || item.name}`}
               >
-                <div className="relative w-36 sm:w-40 md:w-60 aspect-[16/9] bg-gray-700 rounded-md overflow-hidden transform transition-transform duration-300 group-hover:scale-105 group-hover:z-10">
+                <div className="relative w-36 sm:w-40 md:w-60 aspect-[16/9] bg-gray-700 rounded-md overflow-hidden transform transition-transform duration-300 group-hover:scale-125 group-hover:z-10">
                   <Image
                     src={`${IMAGE_BASE_URL}${
                       item.backdrop_path || item.poster_path

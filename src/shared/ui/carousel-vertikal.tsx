@@ -40,12 +40,14 @@ export const VerticalCarousel = ({
               )}
               <button
                 onClick={() => onCardClick(item)}
-                className="block group"
+                className="block group hover:cursor-pointer"
                 aria-label={`View details for ${item.title || item.name}${
                   isTop10 ? `, ranked number ${index + 1}` : ''
                 }`}
               >
-                <div className="relative w-28 sm:w-32 md:w-40 aspect-[2/3] bg-gray-700 rounded-md overflow-hidden transform transition-transform duration-300 group-hover:scale-105 group-hover:z-10">
+                <div className="relative w-28 sm:w-32 md:w-40 aspect-[2/3] bg-gray-700 rounded-md overflow-hidden transform transition-transform duration-300 group-hover:scale-125 group-hover:z-10">
+                  {item?.poster_path ? (
+                  
                   <Image
                     src={`${IMAGE_POSTER_URL}${item.poster_path}`}
                     alt={item.title || item.name || ''}
@@ -53,6 +55,12 @@ export const VerticalCarousel = ({
                     height={300}
                     className="w-full h-full object-cover pointer-events-none"
                   />
+                  ) : (<Image
+                      src={`/images/account.png`}
+                      alt={item.title || item.name || ''}
+                      layout="fill"
+                    objectFit="cover"
+                  />)}
                 </div>
               </button>
             </li>

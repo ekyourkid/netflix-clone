@@ -179,7 +179,7 @@ export function DetailsModal({ isOpen, onClose, content }: ModalProps) {
                 <div className="absolute top-4 right-4 z-20">
                   <button
                     onClick={onClose}
-                    className="p-1 bg-black/60 rounded-full hover:bg-black/80"
+                    className="p-1 bg-black/60 rounded-full hover:bg-black/80 hover:cursor-pointer"
                     aria-label="Close details"
                   >
                     <X className="w-6 h-6 text-white" />
@@ -196,13 +196,13 @@ export function DetailsModal({ isOpen, onClose, content }: ModalProps) {
                     <button
                       onClick={() => setShowPlayer(true)}
                       disabled={!trailerKey}
-                      className="flex items-center justify-center px-4 py-1.5 md:px-6 md:py-2 font-bold text-black bg-white rounded hover:bg-gray-200 text-sm md:text-base disabled:bg-gray-400 disabled:cursor-not-allowed"
+                      className="group flex items-center justify-center px-4 py-1.5 md:px-6 md:py-2 font-bold text-black bg-white rounded hover:bg-gray-400 text-sm md:text-base disabled:bg-gray-700 hover:text-white disabled:cursor-not-allowed hover:cursor-pointer"
                     >
-                      <Play className="w-5 h-5 md:w-6 md:h-6 mr-2" /> Play
+                      <Play className="w-5 h-5 md:w-6 md:h-6 mr-2 group-hover:text-white" /> Play
                     </button>
                     <button
                       onClick={handleWatchlistClick}
-                      className="p-2 border-2 border-gray-400 rounded-full hover:border-white"
+                      className="p-2 border-2 border-gray-400 rounded-full hover:border-white hover:cursor-pointer"
                       aria-label={
                         isAddedToList ? 'Remove from My List' : 'Add to My List'
                       }
@@ -266,7 +266,7 @@ export function DetailsModal({ isOpen, onClose, content }: ModalProps) {
                         onChange={(e) =>
                           setSelectedSeason(Number(e.target.value))
                         }
-                        className="bg-gray-800 text-white p-2 rounded"
+                        className="bg-gray-800 text-white p-2 rounded hover:cursor-pointer hover:scale-105 duration-200"
                         aria-label="Select a season"
                       >
                         {details.seasons.map((season) => (
@@ -282,17 +282,25 @@ export function DetailsModal({ isOpen, onClose, content }: ModalProps) {
                           key={ep.id}
                           className="border-b border-gray-700 pb-4 last:border-b-0"
                         >
-                          <button className="flex items-center w-full text-left p-2 rounded-md hover:bg-gray-800 transition-colors">
+                          <button className="flex items-center w-full text-left p-2 rounded-md hover:bg-gray-800 transition-colors hover:cursor-pointer">
                             <span className="text-xl font-bold text-gray-400 mr-4">
                               {index + 1}
                             </span>
                             <div className="w-32 h-20 bg-gray-700 rounded-md flex-shrink-0 mr-4 overflow-hidden relative">
-                              <Image
-                                src={`${IMAGE_POSTER_URL}${ep.still_path}`}
-                                alt={`Still for ${ep.name}`}
-                                layout="fill"
-                                objectFit="cover"
-                              />
+                              {ep.still_path ? (
+
+                                <Image
+                                  src={`${IMAGE_POSTER_URL}${ep.still_path}`}
+                                  alt={`Still for ${ep.name}`}
+                                  layout="fill"
+                                  objectFit="cover"
+                                />
+                              ): (<Image
+                                  src={'/images/account.png'}
+                                  alt={`Still for ${ep.name}`}
+                                  layout="fill"
+                                  objectFit="cover"
+                                />)}
                               <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <Play className="w-8 h-8 text-white" />
                               </div>
@@ -332,7 +340,7 @@ export function DetailsModal({ isOpen, onClose, content }: ModalProps) {
                       {moreLikeThis.slice(0, 6).map((item) => (
                         <div
                           key={item.id}
-                          className="bg-gray-800 rounded-md overflow-hidden group"
+                          className="bg-gray-800 rounded-md overflow-hidden group hover:scale-105 duration-200 hover:cursor-pointer"
                         >
                           <div className="aspect-video relative">
                             <Image

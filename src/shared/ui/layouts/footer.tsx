@@ -1,6 +1,8 @@
+'use client'
 import { Facebook, Instagram, Twitter, Youtube } from 'lucide-react';
-
+import { usePathname } from 'next/navigation';
 const Footer = () => {
+  const pathName = usePathname()
   const footerLinks = [
     'Audio Description',
     'Help Center',
@@ -17,7 +19,10 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-gray-400 mt-16">
+    <>
+      {pathName === '/' ? (
+      <></>
+      ) : (<footer className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-gray-400 mt-16">
       <div className="flex space-x-4 mb-6">
         <a href="#" aria-label="Facebook">
           <Facebook className="w-6 h-6 hover:text-white" />
@@ -45,7 +50,9 @@ const Footer = () => {
         Service Code
       </button>
       <p className="text-xs">&copy; 1997-2024 Netflix, Inc.</p>
-    </footer>
+    </footer>)}
+      </>
+    
   );
 };
 

@@ -116,7 +116,7 @@ export default function BrowsePage() {
                   <button
                     key={item.id}
                     onClick={() => handleCardClick(item)}
-                    className="block group"
+                    className="block group cursor-pointer"
                     aria-label={`View details for ${item.title || item.name}`}
                   >
                     <div className="relative aspect-[2/3] bg-gray-700 rounded-md overflow-hidden transform transition-transform duration-300 group-hover:scale-105">
